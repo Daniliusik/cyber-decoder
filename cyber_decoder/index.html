@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberDecoder Ultimate Pro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>CYBER_DECODER // v1.2</h1>
+        <p class="subtitle">
+          Ультимативная система анализа, дешифрования и брутфорса данных
+        </p>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel input-panel">
+          <h2>ВХОДНЫЕ ДАННЫЕ</h2>
+
+          <div class="controls-row">
+            <label class="checkbox-container">
+              <input type="checkbox" id="autoMode" checked />
+              <span class="checkmark"></span>
+              Magic Mode (Автоподбор)
+            </label>
+
+            <div class="select-group">
+              <select id="algoSelect" disabled>
+                <option value="base64">Base64</option>
+                <option value="hex">Hex (Шестнадцатеричный)</option>
+                <option value="binary">Binary (Двоичный код)</option>
+                <option value="morse">Азбука Морзе</option>
+                <option value="url">URL-декодирование</option>
+                <option value="caesar">Шифр Цезаря (ввод сдвига в ключ)</option>
+                <option value="rot13">ROT13</option>
+                <option value="atbash">Шифр Атбаш</option>
+                <option value="vigenere">Шифр Виженера (нужен ключ)</option>
+              </select>
+              <input
+                type="text"
+                id="algoKey"
+                placeholder="Ключ/Сдвиг..."
+                disabled
+              />
+            </div>
+          </div>
+
+          <div class="drop-zone" id="dropZone">
+            <span class="drop-zone__prompt"
+              >Перетащите файл сюда или нажмите для выбора</span
+            >
+            <input type="file" id="fileInput" class="drop-zone__input" />
+          </div>
+          <div id="charCounter" class="counter-label">Символов: 0</div>
+
+          <textarea
+            id="inputText"
+            placeholder="Вставьте текст, логи, хэш или код для дешифрования..."
+          ></textarea>
+
+          <div class="button-group">
+            <button id="decodeBtn" class="btn btn-primary">РАСШИФРОВАТЬ</button>
+            <button id="clearBtn" class="btn btn-danger">ОЧИСТИТЬ</button>
+          </div>
+        </section>
+
+        <section class="panel output-panel">
+          <h2>РЕЗУЛЬТАТ И АНАЛИЗ</h2>
+
+          <div class="info-row">
+            <span id="detectedMethod">Метод: Ожидание...</span>
+            <span id="elapsedTime">Время: --</span>
+          </div>
+
+          <div class="privacy-row">
+            <label class="checkbox-container privacy-label">
+              <input type="checkbox" id="autoDelete" />
+              <span class="checkmark shadow-red"></span>
+              [!] Режим самоликвидации экрана (30 секунд)
+            </label>
+            <span id="countdownLabel" class="countdown-hide"
+              >Уничтожение через: 30с</span
+            >
+          </div>
+
+          <textarea
+            id="outputText"
+            readonly
+            placeholder="Здесь появится расшифрованный текст..."
+          ></textarea>
+
+          <div class="button-group">
+            <button id="copyBtn" class="btn btn-secondary" disabled>
+              КОПИРОВАТЬ
+            </button>
+            <button id="downloadBtn" class="btn btn-secondary" disabled>
+              СКАЧАТЬ .TXT
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
